@@ -1,0 +1,10 @@
+kpi,value,format
+Total Net Revenue,1163993285.0,currency
+Total Transactions,8000.0,count
+Revenue-Eligible Transactions,7914.0,count
+Units Sold,23596.0,count
+Average Order Value (AOV),147080.27,currency
+Distinct Customers,1960.0,count
+Average Discount,0.2243,ratio
+Failed Payment Attempts,494.0,count
+Failed Payment Rate %,6.17,percent

@@ -1,0 +1,23 @@
+# Retail Data Engineering Pipeline — Python dependencies
+# Python 3.10+ required. Install with:  pip install -r requirements.txt
+
+# --- Core distributed processing engine (medallion bronze/silver/gold) ---
+pyspark==3.5.3            # Local-mode Spark — same code scales to a cluster
+delta-spark==3.2.1        # Delta Lake ACID storage layer for the lake/ zones
+
+# --- Source ingestion (read the .xlsx sheets, then hand off to Spark) ---
+pandas==2.2.3
+openpyxl==3.1.5           # Excel reader used by pandas for .xlsx
+
+# --- Documentation & diagrams ---
+python-docx==1.1.2        # Generates Documentation/Project_Documentation.docx
+matplotlib==3.9.2         # Renders architecture / data-flow / data-model diagrams
+
+# --- Notebook -> .py conversion ---
+nbconvert==7.16.4
+nbformat==5.10.4
+
+# NOTE on Java: PySpark 3.5 requires a Java 8/11/17 runtime. This project ships a
+# helper (Code/spark_session.py) that auto-discovers a JDK 17 if JAVA_HOME points
+# at an unsupported version. If no compatible JDK is found, the pipeline
+# transparently falls back to a pandas engine with identical logic (documented).

@@ -1,0 +1,11 @@
+product_id,product_name,category,total_revenue,units_sold
+101,Laptop,Electronics,466250000.0,2407
+106,Sofa,Furniture,150708000.0,2412
+102,Phone,Electronics,127568000.0,2353
+109,Refrigerator,Home Appliances,117975000.0,2325
+107,Dining Table,Furniture,92705000.0,2424
+110,Microwave,Home Appliances,83659500.0,2395
+105,Tv,Electronics,80644500.0,2322
+108,Mixer Grinder,Home Appliances,27390750.0,2356
+104,Shoes,Clothing,14864400.0,2400
+103,Shirt,Clothing,2228135.0,2202

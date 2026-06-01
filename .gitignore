@@ -1,0 +1,18 @@
+# Editor / IDE config
+.vscode/
+.idea/
+
+# Generated data-lake output + run logs (recreated by running the pipeline)
+lake/
+
+# Python caches / notebook checkpoints
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Office / OS temp & lock files
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
