@@ -3,7 +3,6 @@
 .idea/
 
 # Generated data-lake output + run logs (recreated by running the pipeline)
-lake/
 
 # Python caches / notebook checkpoints
 __pycache__/

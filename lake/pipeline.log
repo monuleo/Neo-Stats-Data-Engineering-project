@@ -1,0 +1,50 @@
+2026-05-31 08:14:42,821 | INFO    | Environment bootstrap complete.
+2026-05-31 08:15:46,426 | INFO    | Spark 3.5.3 started in local mode with Delta Lake. ENGINE=spark
+2026-05-31 08:15:54,633 | INFO    | Configuration loaded. Source workbook: D:\retail-data-pipeline2\data\USECASE_-_Data_Engineering.xlsx
+2026-05-31 08:18:44,396 | INFO    | BRONZE | retail_data1=4243 rows, retail_data2=4251 rows, product_dim=10 rows
+2026-05-31 08:19:29,447 | INFO    | BRONZE | total raw transactions = 8494
+2026-05-31 08:19:29,572 | INFO    | BRONZE | transaction schema: ['transaction_id', 'customer_id', 'customer_name', 'product_id', 'price', 'product_name', 'category', 'purchase_location', 'city', 'transaction_date', 'quantity', 'payment_method', 'discount', 'email', 'phone', 'payment_status', 'source_sheet', 'ingested_at']
+2026-05-31 08:20:42,287 | INFO    | DQ | raw rows .................. 8494
+2026-05-31 08:20:42,287 | INFO    | DQ | distinct transaction_id ... 8000
+2026-05-31 08:20:42,295 | INFO    | DQ | duplicate id rows ......... 494
+2026-05-31 08:20:42,298 | INFO    | DQ | null price rows ........... 809
+2026-05-31 08:20:42,298 | INFO    | DQ | quantity <= 0 rows ........ 93
+2026-05-31 08:20:42,298 | INFO    | DQ | failed-payment rows ....... 494
+2026-05-31 08:20:42,298 | INFO    | DQ | category variants ......... 12  ['CLOTH', 'Clothing', 'ELEC', 'Electronics', 'FURN', 'Furniture', 'HOME', 'Home Appliances', 'clothing', 'electronics', 'furniture', 'home appliances']
+2026-05-31 08:20:42,298 | INFO    | DQ | product_name variants ..... 30
+2026-05-31 08:20:42,298 | INFO    | DQ | dates as MM-DD-YYYY string  1754  (datetime: 6740)
+2026-05-31 08:20:42,298 | INFO    | DQ | orphan product_ids ........ 0
+2026-05-31 08:20:56,095 | INFO    | DEDUP | duplicate groups ................... 494
+2026-05-31 08:20:56,095 | INFO    | DEDUP | groups differing ONLY on status .... 494
+2026-05-31 08:21:02,709 | INFO    | SILVER | rows after de-duplication ......... 8000 (was 8494)
+2026-05-31 08:21:09,459 | INFO    | SILVER | failed attempts moved to rejected . 494
+2026-05-31 08:21:16,819 | INFO    | SILVER | dates parsed to ISO; unparsable remaining = 0
+2026-05-31 08:21:30,192 | INFO    | SILVER | prices back-filled from dimension . 809
+2026-05-31 08:21:30,193 | INFO    | SILVER | prices still null after back-fill . 0
+2026-05-31 08:21:34,541 | INFO    | SILVER | canonical categories now: ['Clothing', 'Electronics', 'Furniture', 'Home Appliances']
+2026-05-31 08:21:34,852 | INFO    | SILVER | PII hashed (email, phone, customer_name) and clear-text dropped
+2026-05-31 08:21:34,871 | INFO    | SILVER | remaining columns: ['product_id', 'transaction_id', 'customer_id', 'price', 'product_name_raw', 'category_raw', 'purchase_location', 'city', 'transaction_date', 'quantity', 'payment_method', 'discount', 'payment_status', 'source_sheet', 'ingested_at', 'dim_price', 'price_was_backfilled', 'category', 'product_name', 'email_hash', 'phone_hash', 'customer_name_hash']
+2026-05-31 08:22:11,553 | INFO    | SILVER | clean transactions ............... 8000
+2026-05-31 08:22:15,298 | INFO    | SILVER | revenue-eligible ................. 7914
+2026-05-31 08:22:19,140 | INFO    | SILVER | non-positive-quantity rejected ... 86
+2026-05-31 08:22:23,829 | INFO    | SILVER | total rejected records ........... 580
+2026-05-31 08:22:43,064 | INFO    | DQ-GATE | unique transaction_id                         PASS
+2026-05-31 08:22:43,064 | INFO    | DQ-GATE | no null prices                                PASS
+2026-05-31 08:22:43,064 | INFO    | DQ-GATE | no null dates                                 PASS
+2026-05-31 08:22:43,064 | INFO    | DQ-GATE | categories in canonical set                   PASS
+2026-05-31 08:22:43,064 | INFO    | DQ-GATE | no PII columns leaked                         PASS
+2026-05-31 08:22:43,064 | INFO    | DQ-GATE | eligible rows are positive-qty & successful   PASS
+2026-05-31 08:22:53,853 | INFO    | GOLD | curated rows ....... 7914
+2026-05-31 08:22:53,853 | INFO    | GOLD | curated_data.csv -> D:\retail-data-pipeline2\PowerBI\curated_data.csv
+2026-05-31 08:23:36,144 | INFO    | GOLD | KPI tables written to gold Delta + PowerBI/*.csv
+2026-05-31 08:23:46,571 | INFO    | KPI | Total Net Revenue                1163993285.0
+2026-05-31 08:23:46,571 | INFO    | KPI | Total Transactions               8000.0
+2026-05-31 08:23:46,571 | INFO    | KPI | Revenue-Eligible Transactions    7914.0
+2026-05-31 08:23:46,571 | INFO    | KPI | Units Sold                       23596.0
+2026-05-31 08:23:46,587 | INFO    | KPI | Average Order Value (AOV)        147080.27
+2026-05-31 08:23:46,587 | INFO    | KPI | Distinct Customers               1960.0
+2026-05-31 08:23:46,587 | INFO    | KPI | Average Discount                 0.2243
+2026-05-31 08:23:46,587 | INFO    | KPI | Failed Payment Attempts          494.0
+2026-05-31 08:23:46,587 | INFO    | KPI | Failed Payment Rate %            6.17
+2026-05-31 08:23:53,756 | INFO    | Governance summary printed. Full event log at lake/pipeline.log
+2026-05-31 08:23:56,966 | INFO    | ALL CHECKS PASSED - pipeline complete.
